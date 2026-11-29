@@ -323,18 +323,11 @@
     package = pkgsUnstable.fastfetch;
     settings = {
       logo = {
-        type = "spin";
         source = "NixOS2";
         padding = {
           top = 0;
           right = 3;
         };
-      spin = {
-        speed = {
-          perRound = 0.5;
-        };
-        tilt = 0;
-      };
     };
     display = {
       separator = " → ";
