@@ -38,7 +38,6 @@
     ddcutil
     ethtool
     exodus
-    fastfetch
     ffmpeg-full
     furmark
     gammastep

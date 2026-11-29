@@ -133,7 +133,7 @@
 
     -- KEYBINDS
     local mainMod = "SUPER"
-    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
+    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty --class floating_mixer -e fastfetch"))
     hl.bind(mainMod .. " + Q", hl.dsp.window.close())
     hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("spotify --enable-smooth-scrolling"))
     hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty -- class floating_mixer -e yazi"))
@@ -314,6 +314,55 @@
       target-prim = "bt.709";
       target-gamut = "bt.709";
       target-trc = "srgb";
+    };
+  };
+
+  # Fastfetch
+  programs.fastfetch = {
+    enable = true;
+    settings = {
+      logo = {
+        type = "spin";
+        source = "NixOS";
+        padding = {
+          right = 3;
+        };
+      spin = {
+        speed = {
+          perRound = 3.5;
+        };
+        tilt = 8;
+      };
+    };
+    display = {
+      separator = " → ";
+      color = {
+        keys = "cyan";
+        title = "blue";
+      };
+    };
+    modules = [
+      "title"
+      "separator"
+      {
+        type = "os";
+        key = "Distro";
+        format = "{name} {version}";
+      }
+        "kernel"
+        "uptime"
+        "packages"
+        "shell"
+        "de"
+        "wm"
+        "terminal"
+        "cpu"
+        "gpu"
+        "memory"
+        "disk"
+        "break"
+        "colors"
+      ];
     };
   };
 

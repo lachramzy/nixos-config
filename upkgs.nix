@@ -5,6 +5,7 @@
     cava
     discord
     easyeffects
+    fastfetch
     gamescope
     ghostty
     gimp
