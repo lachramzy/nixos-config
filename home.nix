@@ -133,10 +133,10 @@
 
     -- KEYBINDS
     local mainMod = "SUPER"
-    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty --class=" .. ghosttyClass .. " -e fastfetch"))
+    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty --class=' .. ghosttyClass .. ' -e fastfetch"))
     hl.bind(mainMod .. " + Q", hl.dsp.window.close())
     hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("spotify --enable-smooth-scrolling"))
-    hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty --class=" .. ghosttyClass .. " -e yazi"))
+    hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty --class=' .. ghosttyClass .. ' -e yazi"))
     hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
     hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
     hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("librewolf"))
@@ -146,7 +146,7 @@
     hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gimp"))
     hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("QT_QPA_PLATFORM=xcb davinci-resolve-studio"))
     hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("lact"))
-    hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class" .. ghosttyClass .. " -e pulsemixer"))
+    hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class' .. ghosttyClass .. ' -e pulsemixer"))
     hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("easyeffects"))
     hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian --enable-smooth-scrolling"))
     hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("keepassxc"))
