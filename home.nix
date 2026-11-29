@@ -320,6 +320,7 @@
   # Fastfetch
   programs.fastfetch = {
     enable = true;
+    package = pkgsUnstable.fastfetch;
     settings = {
       logo = {
         type = "spin";
