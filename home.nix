@@ -327,6 +327,7 @@
         padding = {
           top = 0;
           right = 2;
+          bottom = 1;
         };
     };
     display = {
