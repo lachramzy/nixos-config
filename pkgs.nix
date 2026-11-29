@@ -29,7 +29,9 @@
     adwaita-icon-theme
     alsa-plugins
     alsa-utils
+    ani-cli
     btop
+    celluloid
     cmake
     croc
     curl
@@ -50,6 +52,7 @@
     lact
     libsecret
     memtest_vulkan
+    mpv
     nixpkgs-fmt
     nix-output-monitor
     polychromatic
@@ -71,6 +74,7 @@
     wineWow64Packages.stable
     wireguard-tools
     wl-clipboard
+    yazi
     yt-dlp
     zip
   ];

@@ -2,9 +2,7 @@
 
 {
   environment.systemPackages = with pkgsUnstable; [
-    ani-cli
     cava
-    celluloid
     discord
     easyeffects
     gamescope
@@ -17,7 +15,6 @@
     librewolf
     llama-cpp-rocm
     lutris
-    mpv
     obsidian
     obs-studio
     osu-lazer-bin
@@ -27,7 +24,6 @@
     qbittorrent
     spotify
     swayimg
-    thunar
     umu-launcher
   ];
 
