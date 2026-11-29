@@ -133,7 +133,7 @@
 
     -- KEYBINDS
     local mainMod = "SUPER"
-    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty --class=' .. ghosttyClass .. ' -e fastfetch"))
+    hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
     hl.bind(mainMod .. " + Q", hl.dsp.window.close())
     hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("spotify --enable-smooth-scrolling"))
     hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty --class=' .. ghosttyClass .. ' -e yazi"))
