@@ -324,15 +324,16 @@
     settings = {
       logo = {
         type = "spin";
-        source = "NixOS";
+        source = "NixOS2";
         padding = {
-          right = 0;
+          top = 0;
+          right = 3;
         };
       spin = {
         speed = {
-          perRound = 3.5;
+          perRound = 0.5;
         };
-        tilt = 8;
+        tilt = 0;
       };
     };
     display = {

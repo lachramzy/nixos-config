@@ -95,7 +95,7 @@
     enable = true;
     interactiveShellInit = ''
       set -g fish_greeting
-      fastfetch --watch 1
+      fastfetch --watch 0.05
 
   # NRS
       function nrs
