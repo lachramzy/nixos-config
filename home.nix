@@ -326,11 +326,11 @@
         source = "NixOS2";
         padding = {
           top = 0;
-          right = 3;
+          right = 2;
         };
     };
     display = {
-      separator = " → ";
+      separator = " > ";
       color = {
         keys = "cyan";
         title = "blue";
@@ -345,7 +345,6 @@
         format = "{name} {version}";
       }
         "kernel"
-        "uptime"
         "packages"
         "shell"
         "de"
