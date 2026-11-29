@@ -326,7 +326,7 @@
         type = "spin";
         source = "NixOS";
         padding = {
-          right = 3;
+          right = 0;
         };
       spin = {
         speed = {
