@@ -145,6 +145,7 @@
     hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("libreoffice"))
     hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gimp"))
     hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("QT_QPA_PLATFORM=xcb davinci-resolve-studio"))
+    hl.bind(mainMod .. " + SHIT + S", hl.dsp.exec_cmd("obs-studio"))
     hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("lact"))
     hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e pulsemixer"))
     hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("easyeffects"))
