@@ -452,6 +452,35 @@
         placessidebar row:selected label {
           color: #ffffff;
         }
+        .lutris-sidebar,
+        .lutris-sidebar row,
+        .lutris-sidebar row > box,
+        .lutris-sidebar header {
+          background-color: #080a14;
+          background-image: none;
+          color: #ffffff;
+        }
+        .lutris-sidebar label,
+        .lutris-sidebar image {
+          color: #ffffff;
+        }
+        .lutris-sidebar row:hover,
+        .lutris-sidebar row:hover > box {
+          background-color: #151a2e;
+          background-image: none;
+        }
+        .lutris-sidebar row:selected,
+        .lutris-sidebar row:selected > box {
+          background-color: #2d3f76;
+          background-image: none;
+          color: #ffffff;
+        }
+        .lutris-sidebar row:selected label {
+          color: #ffffff;
+        }
+        .lutris-sidebar header label {
+          color: #828bb8;
+        }
       '';
     };
     gtk4 = {
@@ -530,7 +559,36 @@
         }
         placessidebar.sidebar row:selected label {
           color: #ffffff;
-          }
+        }
+        .lutris-sidebar,
+        .lutris-sidebar row,
+        .lutris-sidebar row > box,
+        .lutris-sidebar header {
+          background-color: #080a14;
+          background-image: none;
+          color: #ffffff;
+        }
+        .lutris-sidebar label,
+        .lutris-sidebar image {
+          color: #ffffff;
+        }
+        .lutris-sidebar row:hover,
+        .lutris-sidebar row:hover > box {
+          background-color: #151a2e;
+          background-image: none;
+        }
+        .lutris-sidebar row:selected,
+        .lutris-sidebar row:selected > box {
+          background-color: #2d3f76;
+          background-image: none;
+          color: #ffffff;
+        }
+        .lutris-sidebar row:selected label {
+          color: #ffffff;
+        }
+        .lutris-sidebar header label {
+          color: #828bb8;
+        }
     '';
     };
   };
