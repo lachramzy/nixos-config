@@ -146,7 +146,7 @@
     hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gimp"))
     hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("QT_QPA_PLATFORM=xcb davinci-resolve-studio"))
     hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("lact"))
-    hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class' .. ghosttyClass .. ' -e pulsemixer"))
+    hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e pulsemixer"))
     hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("easyeffects"))
     hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian --enable-smooth-scrolling"))
     hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("keepassxc"))
