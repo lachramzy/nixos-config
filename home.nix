@@ -394,6 +394,40 @@ placessidebar row:selected label {
         background-color: #2d3f76;
         color: #ffffff;
       }
+
+
+/* Tokyo Night Moon - file chooser sidebar */
+placessidebar.sidebar,
+placessidebar.sidebar > viewport,
+placessidebar.sidebar list,
+placessidebar.sidebar row {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Sidebar labels and icons */
+placessidebar.sidebar label,
+placessidebar.sidebar image {
+    color: #ffffff;
+}
+
+/* Hover */
+placessidebar.sidebar row:hover {
+    background-color: #151a2e;
+    color: #ffffff;
+}
+
+/* Selected folder */
+placessidebar.sidebar row:selected {
+    background-color: #2d3f76;
+    color: #ffffff;
+}
+
+placessidebar.sidebar row:selected label {
+    color: #ffffff;
+}
+
+
     '';
   };
 };
