@@ -149,7 +149,7 @@
     hl.animation({
       leaf = "global",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
@@ -157,7 +157,7 @@
     hl.animation({
       leaf = "windows",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -165,7 +165,7 @@
     hl.animation({
       leaf = "windowsIn",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -173,7 +173,7 @@
     hl.animation({
       leaf = "windowsOut",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -181,7 +181,7 @@
     hl.animation({
       leaf = "windowsMove",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInOutCubic"
     })
 
@@ -189,28 +189,28 @@
     hl.animation({
       leaf = "fade",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "fadeIn",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "fadeOut",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInQuint"
     })
 
     hl.animation({
       leaf = "fadeSwitch",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
@@ -218,7 +218,7 @@
     hl.animation({
       leaf = "workspaces",
       enabled = true,
-      speed = 1.5,
+      speed = 3,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -226,7 +226,7 @@
     hl.animation({
       leaf = "workspacesIn",
       enabled = true,
-      speed = 1.5,
+      speed = 3,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -234,7 +234,7 @@
     hl.animation({
       leaf = "workspacesOut",
       enabled = true,
-      speed = 1.5,
+      speed = 3,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -243,7 +243,7 @@
     hl.animation({
       leaf = "specialWorkspace",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
@@ -251,7 +251,7 @@
     hl.animation({
       leaf = "specialWorkspaceIn",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
@@ -259,7 +259,7 @@
     hl.animation({
       leaf = "specialWorkspaceOut",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInQuint",
       style = "slidefadevert"
     })
@@ -268,14 +268,14 @@
     hl.animation({
       leaf = "layers",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "layersIn",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint",
       style = "slide"
     })
@@ -283,7 +283,7 @@
     hl.animation({
       leaf = "layersOut",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeInQuint",
       style = "slide"
     })
@@ -291,14 +291,14 @@
     hl.animation({
       leaf = "fadeLayersIn",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "fadeLayersOut",
       enabled = true,
-      speed = 1.5,
+      speed = 2
       bezier = "easeInQuint"
     })
 
@@ -306,7 +306,7 @@
     hl.animation({
       leaf = "border",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
@@ -314,7 +314,7 @@
     hl.animation({
       leaf = "zoomFactor",
       enabled = true,
-      speed = 1.5,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
