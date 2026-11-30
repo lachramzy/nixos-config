@@ -39,6 +39,8 @@
     hl.env("XCURSOR_SIZE", "32")
     hl.env("HYPRCURSOR_SIZE", "32")
     hl.env("DXVK_HDR", "1")
+    hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
+    hl.env("QT_STYLE_OVERRIDE", "Fusion")
 
     -- CONFIGURATION
     hl.config({
@@ -128,7 +130,6 @@
         { 0.8, 0.15 },
       }
     })
-
     hl.curve("easeInQuint", {
       type = "bezier",
       points = {
@@ -136,7 +137,6 @@
         { 0.1, 1 },
       }
     })
-
     hl.curve("easeInOutCubic", {
       type = "bezier",
       points = {
@@ -144,16 +144,12 @@
         { 0.0, 1 },
       }
     })
-
-    -- GLOBAL
     hl.animation({
       leaf = "global",
       enabled = true,
       speed = 2,
       bezier = "easeOutQuint"
     })
-
-    -- WINDOWS
     hl.animation({
       leaf = "windows",
       enabled = true,
@@ -161,7 +157,6 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
     hl.animation({
       leaf = "windowsIn",
       enabled = true,
@@ -169,7 +164,6 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
     hl.animation({
       leaf = "windowsOut",
       enabled = true,
@@ -177,44 +171,36 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
     hl.animation({
       leaf = "windowsMove",
       enabled = true,
       speed = 2,
       bezier = "easeInOutCubic"
     })
-
-    -- WINDOW OPACITY
     hl.animation({
       leaf = "fade",
       enabled = true,
       speed = 2,
       bezier = "easeOutQuint"
     })
-
     hl.animation({
       leaf = "fadeIn",
       enabled = true,
       speed = 2,
       bezier = "easeOutQuint"
     })
-
     hl.animation({
       leaf = "fadeOut",
       enabled = true,
       speed = 2,
       bezier = "easeInQuint"
     })
-
     hl.animation({
       leaf = "fadeSwitch",
       enabled = true,
       speed = 2,
       bezier = "easeOutQuint"
     })
-
-    -- WORKSPACES
     hl.animation({
       leaf = "workspaces",
       enabled = true,
@@ -222,7 +208,6 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
     hl.animation({
       leaf = "workspacesIn",
       enabled = true,
@@ -230,7 +215,6 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
     hl.animation({
       leaf = "workspacesOut",
       enabled = true,
@@ -238,8 +222,6 @@
       bezier = "easeInOutCubic",
       style = "slide"
     })
-
-    -- SPECIAL WORKSPACES
     hl.animation({
       leaf = "specialWorkspace",
       enabled = true,
@@ -247,7 +229,6 @@
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
-
     hl.animation({
       leaf = "specialWorkspaceIn",
       enabled = true,
@@ -255,7 +236,6 @@
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
-
     hl.animation({
       leaf = "specialWorkspaceOut",
       enabled = true,
@@ -263,15 +243,12 @@
       bezier = "easeInQuint",
       style = "slidefadevert"
     })
-
-    -- LAYERS
     hl.animation({
       leaf = "layers",
       enabled = true,
       speed = 3,
       bezier = "easeOutQuint"
     })
-
     hl.animation({
       leaf = "layersIn",
       enabled = true,
@@ -279,7 +256,6 @@
       bezier = "easeOutQuint",
       style = "slide"
     })
-
     hl.animation({
       leaf = "layersOut",
       enabled = true,
@@ -287,34 +263,28 @@
       bezier = "easeInQuint",
       style = "slide"
     })
-
     hl.animation({
       leaf = "fadeLayersIn",
       enabled = true,
-      speed = 3,
+      speed = 2,
       bezier = "easeOutQuint"
     })
-
     hl.animation({
       leaf = "fadeLayersOut",
       enabled = true,
-      speed = 3,
+      speed = 2,
       bezier = "easeInQuint"
     })
-
-    -- DECORATIONS
     hl.animation({
       leaf = "border",
       enabled = true,
       speed = 2,
       bezier = "easeOutQuint"
     })
-
-    -- SCREEN ZOOM
     hl.animation({
       leaf = "zoomFactor",
       enabled = true,
-      speed = 3,
+      speed = 2,
       bezier = "easeOutQuint"
     })
 
@@ -343,7 +313,7 @@
     hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e tty-clock"))
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
-    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 97 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
+    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 96 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
     hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
     hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("lutris"))
