@@ -145,7 +145,7 @@
     hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd("libreoffice"))
     hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gimp"))
     hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("QT_QPA_PLATFORM=xcb davinci-resolve-studio"))
-    hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("obs-studio"))
+    hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("obs"))
     hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("lact"))
     hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e pulsemixer"))
     hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("easyeffects"))
@@ -153,9 +153,10 @@
     hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("keepassxc"))
     hl.bind(mainMod .. " + INSERT", hl.dsp.exec_cmd("hyprshot -m window"))
     hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd("hyprctl kill"))
+    hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e tty-clock"))
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
-    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 96 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
+    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 97 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
     hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
     hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("lutris"))
@@ -182,6 +183,16 @@
     hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd("playerctl next"), { locked = true })
     hl.bind(mainMod .. " + F11", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
     hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+    
+-- MOVE / SWAP TILED WINDOWS
+hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.swap({ direction = "up" }))
+
+hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.swap({ direction = "down" }))
+
+hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.swap({ direction = "left" }))
+
+hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
+
 
     -- EXEC-ONCE
     hl.on("hyprland.start", function()
@@ -279,6 +290,37 @@ gtk = {
         background-color: #2d3f76;
         color: #ffffff;
       }
+
+
+/* GTK file chooser sidebar */
+placessidebar,
+placessidebar.sidebar,
+placessidebar .view {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Folder entries */
+placessidebar row {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Hovered folders */
+placessidebar row:hover {
+    background-color: #151a2e;
+    color: #ffffff;
+}
+
+/* Selected folders */
+placessidebar row:selected {
+    background-color: #2d3f76;
+    color: #ffffff;
+}
+
+placessidebar row:selected label {
+    color: #ffffff;
+}
     '';
   };
 
@@ -370,12 +412,81 @@ xdg.configFile."qtct/tokyo-night-oled.conf".text = ''
   disabled_colors=#ff666b86, #ff000000, #ff2f334d, #ff1b1d2b, #ff000000, #ff080a14, #ff666b86, #ffffffff, #ff666b86, #ff000000, #ff000000, #ff000000, #ff1b2749, #ffffffff, #ff6577a8, #ff8570a6, #ff080a14, #ff666b86, #ff0b0d18, #ff828bb8, #ff666b86, #ff6577a8
 '';
 
+
+xdg.dataFile."color-schemes/TokyoNightMoonOLED.colors".text = ''
+  [General]
+  Name=Tokyo Night Moon OLED
+  ColorScheme=TokyoNightMoonOLED
+
+  [Colors:Window]
+  BackgroundNormal=0,0,0
+  BackgroundAlternate=11,13,24
+  ForegroundNormal=255,255,255
+  ForegroundInactive=130,139,184
+  ForegroundActive=255,255,255
+  ForegroundLink=134,225,252
+  ForegroundVisited=192,153,255
+  ForegroundNegative=255,117,127
+  ForegroundNeutral=255,199,119
+  ForegroundPositive=195,232,141
+  DecorationFocus=130,170,255
+  DecorationHover=130,170,255
+
+  [Colors:View]
+  BackgroundNormal=0,0,0
+  BackgroundAlternate=11,13,24
+  ForegroundNormal=255,255,255
+  ForegroundInactive=130,139,184
+  ForegroundActive=255,255,255
+  ForegroundLink=134,225,252
+  ForegroundVisited=192,153,255
+  ForegroundNegative=255,117,127
+  ForegroundNeutral=255,199,119
+  ForegroundPositive=195,232,141
+  DecorationFocus=130,170,255
+  DecorationHover=130,170,255
+
+  [Colors:Button]
+  BackgroundNormal=11,13,24
+  BackgroundAlternate=21,26,46
+  ForegroundNormal=255,255,255
+  ForegroundInactive=130,139,184
+  ForegroundActive=255,255,255
+  ForegroundLink=134,225,252
+  ForegroundVisited=192,153,255
+  DecorationFocus=130,170,255
+  DecorationHover=130,170,255
+
+  [Colors:Selection]
+  BackgroundNormal=45,63,118
+  BackgroundAlternate=45,63,118
+  ForegroundNormal=255,255,255
+  ForegroundInactive=255,255,255
+  ForegroundActive=255,255,255
+  ForegroundLink=134,225,252
+  ForegroundVisited=192,153,255
+  DecorationFocus=130,170,255
+  DecorationHover=130,170,255
+
+  [Colors:Tooltip]
+  BackgroundNormal=11,13,24
+  BackgroundAlternate=0,0,0
+  ForegroundNormal=255,255,255
+  ForegroundInactive=130,139,184
+  ForegroundActive=255,255,255
+  ForegroundLink=134,225,252
+  ForegroundVisited=192,153,255
+  DecorationFocus=130,170,255
+  DecorationHover=130,170,255
+'';
+
   
 qt = {
   enable = true;
 
   platformTheme.name = "qtct";
   style.name = "Fusion";
+  kde.settings.kdeglobals.General.ColorScheme = "TokyoNightMoonOLED";
 
   qt5ctSettings = {
     Appearance = {

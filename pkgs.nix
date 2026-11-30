@@ -54,6 +54,7 @@
     mpv
     nixpkgs-fmt
     nix-output-monitor
+    playerctl
     polychromatic
     protonup-qt
     protontricks
