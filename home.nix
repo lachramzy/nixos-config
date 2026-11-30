@@ -327,7 +327,6 @@
         padding = {
           top = 0;
           right = 2;
-          bottom = 1;
         };
     };
     display = {
@@ -360,6 +359,27 @@
       ];
     };
   };
+
+  xdg.configFile."yazi/theme.toml".text = ''
+    [which]
+    border_set = { as = "plain" }
+    [confirm]
+    border_set = { as = "plain" }
+    [spot]
+    border_set = { as = "plain" }
+    [notify]
+    border_set = { as = "plain" }
+    [pick]
+    border_set = { as = "plain" }
+    [input]
+    border_set = { as = "plain" }
+    [cmp]
+    border_set = { as = "plain" }
+    [tasks]
+    border_set = { as = "plain" }
+    [help]
+    border_set = { as = "plain" }
+  '';
 
   # HOME VERSION
   home.stateVersion = "26.05";

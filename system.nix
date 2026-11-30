@@ -96,6 +96,7 @@
     interactiveShellInit = ''
       set -g fish_greeting
       fastfetch
+      echo
 
   # NRS
       function nrs
