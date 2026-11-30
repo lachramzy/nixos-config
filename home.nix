@@ -95,7 +95,33 @@
         new_status = "master",
       },
 
-  -- ANIMATIOINS
+  -- INPUTS
+      input = {
+        kb_layout = "us",
+        repeat_delay = 150,
+        repeat_rate = 100,
+        follow_mouse = 1,
+        sensitivity = -0.85643,
+        accel_profile = "flat",
+        emulate_discrete_scroll = 0,
+        scroll_factor = 1.0,
+       },
+
+  -- MISC
+      misc = {
+        disable_hyprland_logo = true,
+        force_default_wallpaper = 0,
+        background_color = "rgb(000000)",
+        disable_splash_rendering = true,
+        session_lock_xray = true,
+        session_lock_blur = false,
+      },
+      xwayland = {
+        force_zero_scaling = true,
+      },
+  })
+
+  -- ANIMATIONS
     hl.curve("easeOutQuint", {
     type = "bezier",
     points = {
@@ -325,32 +351,6 @@ hl.animation({
     speed = 7,
     bezier = "easeOutQuint"
 })
-
-  -- INPUTS
-    input = {
-      kb_layout = "us",
-      repeat_delay = 150,
-      repeat_rate = 100,
-      follow_mouse = 1,
-      sensitivity = -0.85643,
-      accel_profile = "flat",
-      emulate_discrete_scroll = 0,
-      scroll_factor = 1.0,
-     },
-
-  -- MISC
-    misc = {
-      disable_hyprland_logo = true,
-      force_default_wallpaper = 0,
-      background_color = "rgb(000000)",
-      disable_splash_rendering = true,
-      session_lock_xray = true,
-      session_lock_blur = false,
-    },
-      xwayland = {
-        force_zero_scaling = true,
-      },
-  })
 
     -- KEYBINDS
     local mainMod = "SUPER"
