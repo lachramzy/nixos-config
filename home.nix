@@ -218,7 +218,7 @@
     hl.animation({
       leaf = "workspaces",
       enabled = true,
-      speed = 3,
+      speed = 4,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -226,7 +226,7 @@
     hl.animation({
       leaf = "workspacesIn",
       enabled = true,
-      speed = 3,
+      speed = 4,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -234,7 +234,7 @@
     hl.animation({
       leaf = "workspacesOut",
       enabled = true,
-      speed = 3,
+      speed = 4,
       bezier = "easeInOutCubic",
       style = "slide"
     })
@@ -243,7 +243,7 @@
     hl.animation({
       leaf = "specialWorkspace",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
@@ -251,7 +251,7 @@
     hl.animation({
       leaf = "specialWorkspaceIn",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint",
       style = "slidefadevert"
     })
@@ -259,7 +259,7 @@
     hl.animation({
       leaf = "specialWorkspaceOut",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeInQuint",
       style = "slidefadevert"
     })
@@ -268,14 +268,14 @@
     hl.animation({
       leaf = "layers",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "layersIn",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint",
       style = "slide"
     })
@@ -283,7 +283,7 @@
     hl.animation({
       leaf = "layersOut",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeInQuint",
       style = "slide"
     })
@@ -291,14 +291,14 @@
     hl.animation({
       leaf = "fadeLayersIn",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint"
     })
 
     hl.animation({
       leaf = "fadeLayersOut",
       enabled = true,
-      speed = 2
+      speed = 4,
       bezier = "easeInQuint"
     })
 
@@ -314,7 +314,7 @@
     hl.animation({
       leaf = "zoomFactor",
       enabled = true,
-      speed = 2,
+      speed = 4,
       bezier = "easeOutQuint"
     })
 
