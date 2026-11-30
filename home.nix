@@ -183,16 +183,10 @@
     hl.bind(mainMod .. " + F12", hl.dsp.exec_cmd("playerctl next"), { locked = true })
     hl.bind(mainMod .. " + F11", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
     hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-    
--- MOVE / SWAP TILED WINDOWS
-hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.swap({ direction = "up" }))
-
-hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.swap({ direction = "down" }))
-
-hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.swap({ direction = "left" }))
-
-hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
-
+    hl.bind(mainMod .. " + SHIFT + UP", hl.dsp.window.swap({ direction = "up" }))
+    hl.bind(mainMod .. " + SHIFT + DOWN", hl.dsp.window.swap({ direction = "down" }))
+    hl.bind(mainMod .. " + SHIFT + LEFT", hl.dsp.window.swap({ direction = "left" }))
+    hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" }))
 
     -- EXEC-ONCE
     hl.on("hyprland.start", function()
@@ -225,322 +219,259 @@ hl.bind(mainMod .. " + SHIFT + RIGHT", hl.dsp.window.swap({ direction = "right" 
       cursor-size = 32;
     };
   };
-  
-gtk = {
-  enable = true;
-  colorScheme = "dark";
 
-  gtk3 = {
-    extraConfig = {
-      gtk-application-prefer-dark-theme = true;
+  # GTK
+  gtk = {
+    enable = true;
+    colorScheme = "dark";
+    gtk3 = {
+      extraConfig = {
+        gtk-application-prefer-dark-theme = true;
+      };
+      extraCss = ''
+        @define-color theme_bg_color #000000;
+        @define-color theme_fg_color #ffffff;
+        @define-color theme_base_color #000000;
+        @define-color theme_text_color #ffffff;
+        @define-color theme_selected_bg_color #2d3f76;
+        @define-color theme_selected_fg_color #ffffff;
+        @define-color theme_unfocused_bg_color #000000;
+        @define-color theme_unfocused_fg_color #ffffff;
+        @define-color accent_color #82aaff;
+        @define-color destructive_color #ff757f;
+        @define-color success_color #c3e88d;
+        @define-color warning_color #ffc777;
+        window,
+        .background {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        headerbar,
+        .titlebar,
+        toolbar {
+          background-color: #000000;
+          background-image: none;
+          color: #ffffff;
+        }
+        entry,
+        textview,
+        treeview.view,
+        .view {
+          background-color: #000000;
+          color: #ffffff;
+          caret-color: #ffffff;
+        }
+        button {
+          background-color: #0b0d18;
+          background-image: none;
+          color: #ffffff;
+          border-color: #444a73;
+        }
+        button:hover {
+          background-color: #151a2e;
+        }
+        *:selected {
+          background-color: #2d3f76;
+          color: #ffffff;
+        }
+        placessidebar,
+        placessidebar.sidebar,
+        placessidebar .view {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        placessidebar row {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        placessidebar row:hover {
+          background-color: #151a2e;
+          color: #ffffff;
+        }
+        placessidebar row:selected {
+          background-color: #2d3f76;
+          color: #ffffff;
+        }
+        placessidebar row:selected label {
+          color: #ffffff;
+        }
+      '';
     };
-
-    extraCss = ''
-      @define-color theme_bg_color #000000;
-      @define-color theme_fg_color #ffffff;
-      @define-color theme_base_color #000000;
-      @define-color theme_text_color #ffffff;
-
-      @define-color theme_selected_bg_color #2d3f76;
-      @define-color theme_selected_fg_color #ffffff;
-
-      @define-color theme_unfocused_bg_color #000000;
-      @define-color theme_unfocused_fg_color #ffffff;
-
-      @define-color accent_color #82aaff;
-      @define-color destructive_color #ff757f;
-      @define-color success_color #c3e88d;
-      @define-color warning_color #ffc777;
-
-      window,
-      .background {
-        background-color: #000000;
-        color: #ffffff;
-      }
-
-      headerbar,
-      .titlebar,
-      toolbar {
-        background-color: #000000;
-        background-image: none;
-        color: #ffffff;
-      }
-
-      entry,
-      textview,
-      treeview.view,
-      .view {
-        background-color: #000000;
-        color: #ffffff;
-        caret-color: #ffffff;
-      }
-
-      button {
-        background-color: #0b0d18;
-        background-image: none;
-        color: #ffffff;
-        border-color: #444a73;
-      }
-
-      button:hover {
-        background-color: #151a2e;
-      }
-
-      *:selected {
-        background-color: #2d3f76;
-        color: #ffffff;
-      }
-
-
-/* GTK file chooser sidebar */
-placessidebar,
-placessidebar.sidebar,
-placessidebar .view {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-/* Folder entries */
-placessidebar row {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-/* Hovered folders */
-placessidebar row:hover {
-    background-color: #151a2e;
-    color: #ffffff;
-}
-
-/* Selected folders */
-placessidebar row:selected {
-    background-color: #2d3f76;
-    color: #ffffff;
-}
-
-placessidebar row:selected label {
-    color: #ffffff;
-}
+    gtk4 = {
+      extraCss = ''
+        @define-color window_bg_color #000000;
+        @define-color window_fg_color #ffffff;
+        @define-color view_bg_color #000000;
+        @define-color view_fg_color #ffffff;
+        @define-color headerbar_bg_color #000000;
+        @define-color headerbar_fg_color #ffffff;
+        @define-color sidebar_bg_color #080a14;
+        @define-color sidebar_fg_color #ffffff;
+        @define-color card_bg_color #0b0d18;
+        @define-color card_fg_color #ffffff;
+        @define-color popover_bg_color #0b0d18;
+        @define-color popover_fg_color #ffffff;
+        @define-color dialog_bg_color #000000;
+        @define-color dialog_fg_color #ffffff;
+        @define-color accent_bg_color #82aaff;
+        @define-color accent_fg_color #000000;
+        @define-color accent_color #82aaff;
+        @define-color destructive_color #ff757f;
+        @define-color success_color #c3e88d;
+        @define-color warning_color #ffc777;
+        @define-color error_color #ff757f;
+        @define-color borders #444a73;
+        window,
+        .background {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        headerbar,
+        .titlebar {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        entry,
+        textview,
+        .view,
+        listview,
+        gridview {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        button {
+          background-color: #0b0d18;
+          background-image: none;
+          color: #ffffff;
+          border-color: #444a73;
+        }
+        button:hover {
+          background-color: #151a2e;
+        }
+        *:selected {
+          background-color: #2d3f76;
+          color: #ffffff;
+        }
+        placessidebar.sidebar,
+        placessidebar.sidebar > viewport,
+        placessidebar.sidebar list,
+        placessidebar.sidebar row {
+          background-color: #000000;
+          color: #ffffff;
+        }
+        placessidebar.sidebar label,
+        placessidebar.sidebar image {
+          color: #ffffff;
+        }
+        placessidebar.sidebar row:hover {
+          background-color: #151a2e;
+          color: #ffffff;
+        }
+        placessidebar.sidebar row:selected {
+          background-color: #2d3f76;
+          color: #ffffff;
+        }
+        placessidebar.sidebar row:selected label {
+          color: #ffffff;
+          }
     '';
+    };
   };
+  xdg.configFile."gtk-3.0/gtk.css".force = true;
+  xdg.configFile."gtk-4.0/gtk.css".force = true;
+  xdg.configFile."qtct/tokyo-night-oled.conf".text = ''
+    [ColorScheme]
+    active_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
+    inactive_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
+    disabled_colors=#ff666b86, #ff000000, #ff2f334d, #ff1b1d2b, #ff000000, #ff080a14, #ff666b86, #ffffffff, #ff666b86, #ff000000, #ff000000, #ff000000, #ff1b2749, #ffffffff, #ff6577a8, #ff8570a6, #ff080a14, #ff666b86, #ff0b0d18, #ff828bb8, #ff666b86, #ff6577a8
+  '';
+  xdg.dataFile."color-schemes/TokyoNightMoonOLED.colors".text = ''
+    [General]
+    Name=Tokyo Night Moon OLED
+    ColorScheme=TokyoNightMoonOLED
+    [Colors:Window]
+    BackgroundNormal=0,0,0
+    BackgroundAlternate=11,13,24
+    ForegroundNormal=255,255,255
+    ForegroundInactive=130,139,184
+    ForegroundActive=255,255,255
+    ForegroundLink=134,225,252
+    ForegroundVisited=192,153,255
+    ForegroundNegative=255,117,127
+    ForegroundNeutral=255,199,119
+    ForegroundPositive=195,232,141
+    DecorationFocus=130,170,255
+    DecorationHover=130,170,255
+    [Colors:View]
+    BackgroundNormal=0,0,0
+    BackgroundAlternate=11,13,24
+    ForegroundNormal=255,255,255
+    ForegroundInactive=130,139,184
+    ForegroundActive=255,255,255
+    ForegroundLink=134,225,252
+    ForegroundVisited=192,153,255
+    ForegroundNegative=255,117,127
+    ForegroundNeutral=255,199,119
+    ForegroundPositive=195,232,141
+    DecorationFocus=130,170,255
+    DecorationHover=130,170,255
+    [Colors:Button]
+    BackgroundNormal=11,13,24
+    BackgroundAlternate=21,26,46
+    ForegroundNormal=255,255,255
+    ForegroundInactive=130,139,184
+    ForegroundActive=255,255,255
+    ForegroundLink=134,225,252
+    ForegroundVisited=192,153,255
+    DecorationFocus=130,170,255
+    DecorationHover=130,170,255
+    [Colors:Selection]
+    BackgroundNormal=45,63,118
+    BackgroundAlternate=45,63,118
+    ForegroundNormal=255,255,255
+    ForegroundInactive=255,255,255
+    ForegroundActive=255,255,255
+    ForegroundLink=134,225,252
+    ForegroundVisited=192,153,255
+    DecorationFocus=130,170,255
+    DecorationHover=130,170,255
+    [Colors:Tooltip]
+    BackgroundNormal=11,13,24
+    BackgroundAlternate=0,0,0
+    ForegroundNormal=255,255,255
+    ForegroundInactive=130,139,184 
+    ForegroundActive=255,255,255
+    ForegroundLink=134,225,252
+    ForegroundVisited=192,153,255
+    DecorationFocus=130,170,255
+    DecorationHover=130,170,255
+  '';
 
-  gtk4 = {
-    extraCss = ''
-      @define-color window_bg_color #000000;
-      @define-color window_fg_color #ffffff;
-
-      @define-color view_bg_color #000000;
-      @define-color view_fg_color #ffffff;
-
-      @define-color headerbar_bg_color #000000;
-      @define-color headerbar_fg_color #ffffff;
-
-      @define-color sidebar_bg_color #080a14;
-      @define-color sidebar_fg_color #ffffff;
-
-      @define-color card_bg_color #0b0d18;
-      @define-color card_fg_color #ffffff;
-
-      @define-color popover_bg_color #0b0d18;
-      @define-color popover_fg_color #ffffff;
-
-      @define-color dialog_bg_color #000000;
-      @define-color dialog_fg_color #ffffff;
-
-      @define-color accent_bg_color #82aaff;
-      @define-color accent_fg_color #000000;
-      @define-color accent_color #82aaff;
-
-      @define-color destructive_color #ff757f;
-      @define-color success_color #c3e88d;
-      @define-color warning_color #ffc777;
-      @define-color error_color #ff757f;
-
-      @define-color borders #444a73;
-
-      window,
-      .background {
-        background-color: #000000;
-        color: #ffffff;
-      }
-
-      headerbar,
-      .titlebar {
-        background-color: #000000;
-        color: #ffffff;
-      }
-
-      entry,
-      textview,
-      .view,
-      listview,
-      gridview {
-        background-color: #000000;
-        color: #ffffff;
-      }
-
-      button {
-        background-color: #0b0d18;
-        background-image: none;
-        color: #ffffff;
-        border-color: #444a73;
-      }
-
-      button:hover {
-        background-color: #151a2e;
-      }
-
-      *:selected {
-        background-color: #2d3f76;
-        color: #ffffff;
-      }
-
-
-/* Tokyo Night Moon - file chooser sidebar */
-placessidebar.sidebar,
-placessidebar.sidebar > viewport,
-placessidebar.sidebar list,
-placessidebar.sidebar row {
-    background-color: #000000;
-    color: #ffffff;
-}
-
-/* Sidebar labels and icons */
-placessidebar.sidebar label,
-placessidebar.sidebar image {
-    color: #ffffff;
-}
-
-/* Hover */
-placessidebar.sidebar row:hover {
-    background-color: #151a2e;
-    color: #ffffff;
-}
-
-/* Selected folder */
-placessidebar.sidebar row:selected {
-    background-color: #2d3f76;
-    color: #ffffff;
-}
-
-placessidebar.sidebar row:selected label {
-    color: #ffffff;
-}
-
-
-    '';
-  };
-};
-
-xdg.configFile."gtk-3.0/gtk.css".force = true;
-xdg.configFile."gtk-4.0/gtk.css".force = true;
-
-
-xdg.configFile."qtct/tokyo-night-oled.conf".text = ''
-  [ColorScheme]
-
-  active_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
-
-  inactive_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
-
-  disabled_colors=#ff666b86, #ff000000, #ff2f334d, #ff1b1d2b, #ff000000, #ff080a14, #ff666b86, #ffffffff, #ff666b86, #ff000000, #ff000000, #ff000000, #ff1b2749, #ffffffff, #ff6577a8, #ff8570a6, #ff080a14, #ff666b86, #ff0b0d18, #ff828bb8, #ff666b86, #ff6577a8
-'';
-
-
-xdg.dataFile."color-schemes/TokyoNightMoonOLED.colors".text = ''
-  [General]
-  Name=Tokyo Night Moon OLED
-  ColorScheme=TokyoNightMoonOLED
-
-  [Colors:Window]
-  BackgroundNormal=0,0,0
-  BackgroundAlternate=11,13,24
-  ForegroundNormal=255,255,255
-  ForegroundInactive=130,139,184
-  ForegroundActive=255,255,255
-  ForegroundLink=134,225,252
-  ForegroundVisited=192,153,255
-  ForegroundNegative=255,117,127
-  ForegroundNeutral=255,199,119
-  ForegroundPositive=195,232,141
-  DecorationFocus=130,170,255
-  DecorationHover=130,170,255
-
-  [Colors:View]
-  BackgroundNormal=0,0,0
-  BackgroundAlternate=11,13,24
-  ForegroundNormal=255,255,255
-  ForegroundInactive=130,139,184
-  ForegroundActive=255,255,255
-  ForegroundLink=134,225,252
-  ForegroundVisited=192,153,255
-  ForegroundNegative=255,117,127
-  ForegroundNeutral=255,199,119
-  ForegroundPositive=195,232,141
-  DecorationFocus=130,170,255
-  DecorationHover=130,170,255
-
-  [Colors:Button]
-  BackgroundNormal=11,13,24
-  BackgroundAlternate=21,26,46
-  ForegroundNormal=255,255,255
-  ForegroundInactive=130,139,184
-  ForegroundActive=255,255,255
-  ForegroundLink=134,225,252
-  ForegroundVisited=192,153,255
-  DecorationFocus=130,170,255
-  DecorationHover=130,170,255
-
-  [Colors:Selection]
-  BackgroundNormal=45,63,118
-  BackgroundAlternate=45,63,118
-  ForegroundNormal=255,255,255
-  ForegroundInactive=255,255,255
-  ForegroundActive=255,255,255
-  ForegroundLink=134,225,252
-  ForegroundVisited=192,153,255
-  DecorationFocus=130,170,255
-  DecorationHover=130,170,255
-
-  [Colors:Tooltip]
-  BackgroundNormal=11,13,24
-  BackgroundAlternate=0,0,0
-  ForegroundNormal=255,255,255
-  ForegroundInactive=130,139,184
-  ForegroundActive=255,255,255
-  ForegroundLink=134,225,252
-  ForegroundVisited=192,153,255
-  DecorationFocus=130,170,255
-  DecorationHover=130,170,255
-'';
-
-  
-qt = {
-  enable = true;
-
-  platformTheme.name = "qtct";
-  style.name = "Fusion";
-  kde.settings.kdeglobals.General.ColorScheme = "TokyoNightMoonOLED";
-
-  qt5ctSettings = {
-    Appearance = {
-      custom_palette = true;
-      color_scheme_path =
-        "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
-      style = "Fusion";
+  # QT
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+    style.name = "Fusion";
+    kde.settings.kdeglobals.General.ColorScheme = "TokyoNightMoonOLED";
+    qt5ctSettings = {
+      Appearance = {
+        custom_palette = true;
+        color_scheme_path =
+          "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
+        style = "Fusion";
+      };
+    };
+    qt6ctSettings = {
+      Appearance = {
+        custom_palette = true;
+        color_scheme_path =
+          "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
+        style = "Fusion";
+      };
     };
   };
 
-  qt6ctSettings = {
-    Appearance = {
-      custom_palette = true;
-      color_scheme_path =
-        "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
-      style = "Fusion";
-    };
-  };
-};
-
+  # CURSOR
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
@@ -645,7 +576,6 @@ qt = {
         "kernel"
         "packages"
         "shell"
-        "de"
         "wm"
         "terminal"
         "cpu"
@@ -657,7 +587,6 @@ qt = {
       ];
     };
   };
-
   
   # YAZI
   programs.yazi = {
