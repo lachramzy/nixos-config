@@ -154,7 +154,7 @@
     hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd("hyprctl kill"))
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
-    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ans 96 & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
+    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 96 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
     hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
     hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("lutris"))
@@ -213,33 +213,188 @@
       cursor-size = 32;
     };
   };
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
+  
+gtk = {
+  enable = true;
+  colorScheme = "dark";
+
+  gtk3 = {
+    extraConfig = {
+      gtk-application-prefer-dark-theme = true;
     };
-    iconTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-    };
-    cursorTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-      size = 32;
-    };
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
+
+    extraCss = ''
+      @define-color theme_bg_color #000000;
+      @define-color theme_fg_color #ffffff;
+      @define-color theme_base_color #000000;
+      @define-color theme_text_color #ffffff;
+
+      @define-color theme_selected_bg_color #2d3f76;
+      @define-color theme_selected_fg_color #ffffff;
+
+      @define-color theme_unfocused_bg_color #000000;
+      @define-color theme_unfocused_fg_color #ffffff;
+
+      @define-color accent_color #82aaff;
+      @define-color destructive_color #ff757f;
+      @define-color success_color #c3e88d;
+      @define-color warning_color #ffc777;
+
+      window,
+      .background {
+        background-color: #000000;
+        color: #ffffff;
+      }
+
+      headerbar,
+      .titlebar,
+      toolbar {
+        background-color: #000000;
+        background-image: none;
+        color: #ffffff;
+      }
+
+      entry,
+      textview,
+      treeview.view,
+      .view {
+        background-color: #000000;
+        color: #ffffff;
+        caret-color: #ffffff;
+      }
+
+      button {
+        background-color: #0b0d18;
+        background-image: none;
+        color: #ffffff;
+        border-color: #444a73;
+      }
+
+      button:hover {
+        background-color: #151a2e;
+      }
+
+      *:selected {
+        background-color: #2d3f76;
+        color: #ffffff;
+      }
+    '';
+  };
+
+  gtk4 = {
+    extraCss = ''
+      @define-color window_bg_color #000000;
+      @define-color window_fg_color #ffffff;
+
+      @define-color view_bg_color #000000;
+      @define-color view_fg_color #ffffff;
+
+      @define-color headerbar_bg_color #000000;
+      @define-color headerbar_fg_color #ffffff;
+
+      @define-color sidebar_bg_color #080a14;
+      @define-color sidebar_fg_color #ffffff;
+
+      @define-color card_bg_color #0b0d18;
+      @define-color card_fg_color #ffffff;
+
+      @define-color popover_bg_color #0b0d18;
+      @define-color popover_fg_color #ffffff;
+
+      @define-color dialog_bg_color #000000;
+      @define-color dialog_fg_color #ffffff;
+
+      @define-color accent_bg_color #82aaff;
+      @define-color accent_fg_color #000000;
+      @define-color accent_color #82aaff;
+
+      @define-color destructive_color #ff757f;
+      @define-color success_color #c3e88d;
+      @define-color warning_color #ffc777;
+      @define-color error_color #ff757f;
+
+      @define-color borders #444a73;
+
+      window,
+      .background {
+        background-color: #000000;
+        color: #ffffff;
+      }
+
+      headerbar,
+      .titlebar {
+        background-color: #000000;
+        color: #ffffff;
+      }
+
+      entry,
+      textview,
+      .view,
+      listview,
+      gridview {
+        background-color: #000000;
+        color: #ffffff;
+      }
+
+      button {
+        background-color: #0b0d18;
+        background-image: none;
+        color: #ffffff;
+        border-color: #444a73;
+      }
+
+      button:hover {
+        background-color: #151a2e;
+      }
+
+      *:selected {
+        background-color: #2d3f76;
+        color: #ffffff;
+      }
+    '';
+  };
+};
+
+xdg.configFile."gtk-3.0/gtk.css".force = true;
+xdg.configFile."gtk-4.0/gtk.css".force = true;
+
+
+xdg.configFile."qtct/tokyo-night-oled.conf".text = ''
+  [ColorScheme]
+
+  active_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
+
+  inactive_colors=#ffffffff, #ff000000, #ff444a73, #ff2f334d, #ff000000, #ff1b1d2b, #ffffffff, #ffffffff, #ffffffff, #ff000000, #ff000000, #ff000000, #ff2d3f76, #ffffffff, #ff82aaff, #ffc099ff, #ff080a14, #ffffffff, #ff0b0d18, #ffffffff, #ff828bb8, #ff82aaff
+
+  disabled_colors=#ff666b86, #ff000000, #ff2f334d, #ff1b1d2b, #ff000000, #ff080a14, #ff666b86, #ffffffff, #ff666b86, #ff000000, #ff000000, #ff000000, #ff1b2749, #ffffffff, #ff6577a8, #ff8570a6, #ff080a14, #ff666b86, #ff0b0d18, #ff828bb8, #ff666b86, #ff6577a8
+'';
+
+  
+qt = {
+  enable = true;
+
+  platformTheme.name = "qtct";
+  style.name = "Fusion";
+
+  qt5ctSettings = {
+    Appearance = {
+      custom_palette = true;
+      color_scheme_path =
+        "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
+      style = "Fusion";
     };
   };
-  qt = {
-    enable = true;
-    style.name = "adwaita-dark";
-    style.package = pkgs.adwaita-qt;
+
+  qt6ctSettings = {
+    Appearance = {
+      custom_palette = true;
+      color_scheme_path =
+        "${config.xdg.configHome}/qtct/tokyo-night-oled.conf";
+      style = "Fusion";
+    };
   };
+};
+
   home.pointerCursor = {
     gtk.enable = true;
     x11.enable = true;
@@ -248,9 +403,6 @@
     size = 32;
   };
   home.sessionVariables = {
-    GTK_THEME = "Adwaita-dark";
-    QT_STYLE_OVERRIDE = "adwaita-dark";
-    QT_QPA_PLATFORMTHEME = "qt6ct";
     ANI_CLI_QUALITY = "best";
   };
 
