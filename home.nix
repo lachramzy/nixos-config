@@ -16,36 +16,36 @@
   xdg.configFile."hypr/hyprland.lua".text = ''
     -- MONITOR
     hl.monitor({
-        output = "DP-1",
-        mode = "3840x2160@165",
-        position = "0x0",
-        scale = 2,
-        bitdepth = 10,
-        vrr = 2,
-        cm = "srgb",
-        sdr_eotf = "srgb",
-        supports_wide_color = 1,
-        supports_hdr = 1,
-        sdrbrightness = 1.0,
-        sdrsaturation = 1.0,
-        sdr_min_luminance = 0.0,
-        sdr_max_luminance = 595,
-        min_luminance = 0.0,
-        max_luminance = 595,
-        max_avg_luminance = 595,
+      output = "DP-1",
+      mode = "3840x2160@165",
+      position = "0x0",
+      scale = 2,
+      bitdepth = 10,
+      vrr = 2,
+      cm = "srgb",
+      sdr_eotf = "srgb",
+      supports_wide_color = 1,
+      supports_hdr = 1,
+      sdrbrightness = 1.0,
+      sdrsaturation = 1.0,
+      sdr_min_luminance = 0.0,
+      sdr_max_luminance = 595,
+      min_luminance = 0.0,
+      max_luminance = 595,
+      max_avg_luminance = 595,
     })
 
     -- RENDER
     hl.config({
-        render = {
-            direct_scanout = 2,
-            keep_unmodified_copy = 1,
-            use_fp16 = 2,
-            send_content_type = true
-        },
-        cursor = {
-            no_hardware_cursors = false,
-        },
+      render = {
+        direct_scanout = 2,
+        keep_unmodified_copy = 1,
+        use_fp16 = 2,
+        send_content_type = true
+      },
+      cursor = {
+        no_hardware_cursors = false,
+      },
     })
 
     -- ENVIRONMENT VARIABLES
@@ -55,81 +55,302 @@
 
     -- DESIGN
     hl.config({
-        general = {
-            gaps_in = 0,
-            gaps_out = 0,
-            border_size = 0,
-            col = {
-                active_border = { colors = { "rgba(ffffffff)", "rgba(ffffffff)" }, angle = 45 },
-                inactive_border = "rgba(ffffffff)",
-            },
-            resize_on_border = false,
-            allow_tearing = false,
-            layout = "dwindle",
+      general = {
+        gaps_in = 0,
+          gaps_out = 0,
+          border_size = 0,
+          col = {
+            active_border = { colors = { "rgba(ffffffff)", "rgba(ffffffff)" }, angle = 45 },
+            inactive_border = "rgba(ffffffff)",
+          },
+          resize_on_border = false,
+          allow_tearing = false,
+          layout = "dwindle",
+      },
+      decoration = {
+        rounding = 0,
+        rounding_power = 1,
+        active_opacity = 1,
+        inactive_opacity = 1,
+        fullscreen_opacity = 1,
+        shadow = {
+          enabled = false,
+          range = 0,
+          render_power = 1,
+          color = "rgba(00000000)",
         },
-        decoration = {
-            rounding = 0,
-            rounding_power = 1,
-            active_opacity = 1,
-            inactive_opacity = 1,
-            fullscreen_opacity = 1,
-            shadow = {
-                enabled = false,
-                range = 0,
-                render_power = 1,
-                color = "rgba(00000000)",
-            },
-            blur = {
-                enabled = false,
-                size = 0,
-                passes = 0,
-                new_optimizations = true,
-                xray = false,
-                vibrancy = 0,
-            },
+        blur = {
+          enabled = false,
+          size = 0,
+          passes = 0,
+          new_optimizations = true,
+          xray = false,
+          vibrancy = 0,
         },
-        animations = {
-            enabled = false,
-        },
-        dwindle = {
-            preserve_split = true,
-        },
-        master = {
-            new_status = "master",
-        },
+      },
+      dwindle = {
+        preserve_split = true,
+      },
+      master = {
+        new_status = "master",
+      },
+
+  -- ANIMATIOINS
+    hl.curve("easeOutQuint", {
+    type = "bezier",
+    points = {
+        { 0.23, 1 },
+        { 0.32, 1 },
+    }
+})
+
+-- Reverse of easeOutQuint
+-- Used for closing animations
+hl.curve("easeInQuint", {
+    type = "bezier",
+    points = {
+        { 0.68, 0 },
+        { 0.77, 0 },
+    }
+})
+
+
+-- ============================================
+-- GLOBAL
+-- ============================================
+
+hl.animation({
+    leaf = "global",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint"
+})
+
+
+-- ============================================
+-- WINDOWS
+-- ============================================
+
+-- Default window animation
+hl.animation({
+    leaf = "windows",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+-- Opening windows
+hl.animation({
+    leaf = "windowsIn",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+-- Closing windows
+hl.animation({
+    leaf = "windowsOut",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeInQuint",
+    style = "slide"
+})
+
+-- Moving, resizing and swapping windows
+hl.animation({
+    leaf = "windowsMove",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint"
+})
+
+
+-- ============================================
+-- WINDOW OPACITY
+-- ============================================
+
+hl.animation({
+    leaf = "fade",
+    enabled = true,
+    speed = 2.5,
+    bezier = "easeOutQuint"
+})
+
+hl.animation({
+    leaf = "fadeIn",
+    enabled = true,
+    speed = 2.5,
+    bezier = "easeOutQuint"
+})
+
+hl.animation({
+    leaf = "fadeOut",
+    enabled = true,
+    speed = 2.5,
+    bezier = "easeInQuint"
+})
+
+hl.animation({
+    leaf = "fadeSwitch",
+    enabled = true,
+    speed = 2,
+    bezier = "easeOutQuint"
+})
+
+
+-- ============================================
+-- WORKSPACES
+-- Horizontal sliding transitions
+-- ============================================
+
+hl.animation({
+    leaf = "workspaces",
+    enabled = true,
+    speed = 4,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+hl.animation({
+    leaf = "workspacesIn",
+    enabled = true,
+    speed = 4,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+hl.animation({
+    leaf = "workspacesOut",
+    enabled = true,
+    speed = 4,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+
+-- ============================================
+-- SPECIAL WORKSPACES
+-- SCRATCHPAD
+-- ============================================
+
+hl.animation({
+    leaf = "specialWorkspace",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint",
+    style = "slidefadevert"
+})
+
+hl.animation({
+    leaf = "specialWorkspaceIn",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeOutQuint",
+    style = "slidefadevert"
+})
+
+hl.animation({
+    leaf = "specialWorkspaceOut",
+    enabled = true,
+    speed = 3.5,
+    bezier = "easeInQuint",
+    style = "slidefadevert"
+})
+
+
+-- ============================================
+-- LAYERS
+-- WAYBAR / NOTIFICATIONS / LAUNCHERS
+-- ============================================
+
+hl.animation({
+    leaf = "layers",
+    enabled = true,
+    speed = 3,
+    bezier = "easeOutQuint"
+})
+
+hl.animation({
+    leaf = "layersIn",
+    enabled = true,
+    speed = 3,
+    bezier = "easeOutQuint",
+    style = "slide"
+})
+
+hl.animation({
+    leaf = "layersOut",
+    enabled = true,
+    speed = 2.5,
+    bezier = "easeInQuint",
+    style = "slide"
+})
+
+hl.animation({
+    leaf = "fadeLayersIn",
+    enabled = true,
+    speed = 2,
+    bezier = "easeOutQuint"
+})
+
+hl.animation({
+    leaf = "fadeLayersOut",
+    enabled = true,
+    speed = 2,
+    bezier = "easeInQuint"
+})
+
+
+-- ============================================
+-- DECORATIONS
+-- ============================================
+
+hl.animation({
+    leaf = "border",
+    enabled = true,
+    speed = 3,
+    bezier = "easeOutQuint"
+})
+
+
+-- ============================================
+-- SCREEN ZOOM
+-- ============================================
+
+hl.animation({
+    leaf = "zoomFactor",
+    enabled = true,
+    speed = 7,
+    bezier = "easeOutQuint"
+})
 
   -- INPUTS
-        input = {
-            kb_layout = "us",
-            repeat_delay = 150,
-            repeat_rate = 100,
-            follow_mouse = 1,
-            sensitivity = -0.8564,
-            accel_profile = "flat",
-            emulate_discrete_scroll = 0,
-            scroll_factor = 1.0,
-        },
+    input = {
+      kb_layout = "us",
+      repeat_delay = 150,
+      repeat_rate = 100,
+      follow_mouse = 1,
+      sensitivity = -0.85643,
+      accel_profile = "flat",
+      emulate_discrete_scroll = 0,
+      scroll_factor = 1.0,
+     },
 
   -- MISC
-        misc = {
-            disable_hyprland_logo = true,
-            force_default_wallpaper = 0,
-            background_color = "rgb(000000)",
-            disable_splash_rendering = true,
-            session_lock_xray = true,
-            session_lock_blur = false,
-        },
-        xwayland = {
-            force_zero_scaling = true,
-        },
-    })
-
-    -- GESTURE
-    hl.gesture({
-        fingers = 3,
-        direction = "horizontal",
-        action = "workspace",
-    })
+    misc = {
+      disable_hyprland_logo = true,
+      force_default_wallpaper = 0,
+      background_color = "rgb(000000)",
+      disable_splash_rendering = true,
+      session_lock_xray = true,
+      session_lock_blur = false,
+    },
+      xwayland = {
+        force_zero_scaling = true,
+      },
+  })
 
     -- KEYBINDS
     local mainMod = "SUPER"
