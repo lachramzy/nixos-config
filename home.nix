@@ -370,13 +370,13 @@
     # TABS
       tabs = {
         sep_inner = {
-          open = "[";
-          close = "]";
+          open = "▐";
+          close = "▐";
         };
 
         sep_outer = {
-          open = "[";
-          close = "]";
+          open = "▐";
+          close = "▐";
         };
       };
 
@@ -391,13 +391,13 @@
     # STATUS BAR
       status = {
         sep_left = {
-          open = "[";
-          close = "]";
+          open = "▐";
+          close = "▐";
         };
 
         sep_right = {
-          open = "[";
-          close = "]";
+          open = "▐";
+          close = "▐";
         };
       };
 
