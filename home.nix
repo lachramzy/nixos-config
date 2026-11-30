@@ -273,24 +273,24 @@
       background = "#000000";
       foreground = "#ffffff";
       cursor-color = "#ffffff";
-      selection-background = "#444444";
+      selection-background = "#2d3f76";
       selection-foreground = "#ffffff";
       palette = [
         "0=#000000"
-        "1=#cd0000"
-        "2=#00cd00"
-        "3=#00cd00"
-        "4=#0000ee"
-        "5=#cd00cd"
-        "6=#00cdcd"
-        "7=#e5e5e5"
-        "8=#7f7f7f"
-        "9=#ff0000"
-        "10=#00ff00"
-        "11=#ffff00"
-        "12=#5c5cff"
-        "13=#ff00ff"
-        "14=#00ffff"
+        "1=#ff757f"
+        "2=#c3e88d"
+        "3=#ffc777"
+        "4=#82aaff"
+        "5=#c099ff"
+        "6=#86e1fc"
+        "7=#ffffff"
+        "8=#444a73"
+        "9=#ff757f"
+        "10=#c3e88d"
+        "11=#ffc777"
+        "12=#82aaff"
+        "13=#c099ff"
+        "14=#86e1fc"
         "15=#ffffff"
       ];
       window-theme = "ghostty";
@@ -317,7 +317,7 @@
     };
   };
 
-  # Fastfetch
+  # FASTFETCH
   programs.fastfetch = {
     enable = true;
     package = pkgsUnstable.fastfetch;
@@ -361,47 +361,37 @@
   };
 
   
-# YAZI
+  # YAZI
   programs.yazi = {
     enable = true;
     package = pkgsUnstable.yazi;
-
     theme = {
-    # TABS
       tabs = {
         sep_inner = {
           open = "▐";
           close = "▐";
         };
-
         sep_outer = {
           open = "▐";
           close = "▐";
         };
       };
-
-    # FILE SELECTION
       indicator = {
         padding = {
           open = "▐";
           close = "▌";
         };
       };
-
-    # STATUS BAR
       status = {
         sep_left = {
           open = "";
           close = "";
         };
-
         sep_right = {
           open = "";
           close = "";
         };
       };
-
-    # SQUARE POPUP BORDERS
       which.border_set = { as = "plain"; };
       confirm.border_set = { as = "plain"; };
       spot.border_set = { as = "plain"; };
