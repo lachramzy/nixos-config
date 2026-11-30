@@ -35,8 +35,14 @@
       max_avg_luminance = 595,
     })
 
-    -- RENDER
+    -- ENVIRONMENT VARIABLES
+    hl.env("XCURSOR_SIZE", "32")
+    hl.env("HYPRCURSOR_SIZE", "32")
+    hl.env("DXVK_HDR", "1")
+
+    -- CONFIGURATION
     hl.config({
+      -- RENDER
       render = {
         direct_scanout = 2,
         keep_unmodified_copy = 1,
@@ -46,26 +52,18 @@
       cursor = {
         no_hardware_cursors = false,
       },
-    })
-
-    -- ENVIRONMENT VARIABLES
-    hl.env("XCURSOR_SIZE", "32")
-    hl.env("HYPRCURSOR_SIZE", "32")
-    hl.env("DXVK_HDR", "1")
-
-    -- DESIGN
-    hl.config({
+      -- DESIGN
       general = {
         gaps_in = 0,
-          gaps_out = 0,
-          border_size = 0,
-          col = {
-            active_border = { colors = { "rgba(ffffffff)", "rgba(ffffffff)" }, angle = 45 },
-            inactive_border = "rgba(ffffffff)",
-          },
-          resize_on_border = false,
-          allow_tearing = false,
-          layout = "dwindle",
+        gaps_out = 0,
+        border_size = 0,
+        col = {
+          active_border = { colors = { "rgba(ffffffff)", "rgba(ffffffff)" }, angle = 45 },
+          inactive_border = "rgba(ffffffff)",
+        },
+        resize_on_border = false,
+        allow_tearing = false,
+        layout = "dwindle",
       },
       decoration = {
         rounding = 0,
@@ -94,8 +92,10 @@
       master = {
         new_status = "master",
       },
-
-  -- INPUTS
+      animations = {
+        enabled = true,
+      },
+      -- INPUTS
       input = {
         kb_layout = "us",
         repeat_delay = 150,
@@ -105,9 +105,8 @@
         accel_profile = "flat",
         emulate_discrete_scroll = 0,
         scroll_factor = 1.0,
-       },
-
-  -- MISC
+      },
+      -- MISC
       misc = {
         disable_hyprland_logo = true,
         force_default_wallpaper = 0,
@@ -119,238 +118,205 @@
       xwayland = {
         force_zero_scaling = true,
       },
-  })
+    })
 
-  -- ANIMATIONS
+    -- ANIMATIONS
     hl.curve("easeOutQuint", {
-    type = "bezier",
-    points = {
+      type = "bezier",
+      points = {
         { 0.23, 1 },
         { 0.32, 1 },
-    }
-})
+      }
+    })
 
--- Reverse of easeOutQuint
--- Used for closing animations
-hl.curve("easeInQuint", {
-    type = "bezier",
-    points = {
+    hl.curve("easeInQuint", {
+      type = "bezier",
+      points = {
         { 0.68, 0 },
         { 0.77, 0 },
-    }
-})
+      }
+    })
 
+    hl.curve("easeInOutCubic", {
+      type = "bezier",
+      points = {
+        { 0.42, 0 },
+        { 0.58, 1 },
+      }
+    })
 
--- ============================================
--- GLOBAL
--- ============================================
+    -- GLOBAL
+    hl.animation({
+      leaf = "global",
+      enabled = true,
+      speed = 3.5,
+      bezier = "easeOutQuint"
+    })
 
-hl.animation({
-    leaf = "global",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint"
-})
+    -- WINDOWS
+    hl.animation({
+      leaf = "windows",
+      enabled = true,
+      speed = 2.33,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
+    hl.animation({
+      leaf = "windowsIn",
+      enabled = true,
+      speed = 2.33,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
--- ============================================
--- WINDOWS
--- ============================================
+    hl.animation({
+      leaf = "windowsOut",
+      enabled = true,
+      speed = 2.33,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
--- Default window animation
-hl.animation({
-    leaf = "windows",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
+    hl.animation({
+      leaf = "windowsMove",
+      enabled = true,
+      speed = 2.33,
+      bezier = "easeInOutCubic"
+    })
 
--- Opening windows
-hl.animation({
-    leaf = "windowsIn",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
+    -- WINDOW OPACITY
+    hl.animation({
+      leaf = "fade",
+      enabled = true,
+      speed = 2.5,
+      bezier = "easeOutQuint"
+    })
 
--- Closing windows
-hl.animation({
-    leaf = "windowsOut",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeInQuint",
-    style = "slide"
-})
+    hl.animation({
+      leaf = "fadeIn",
+      enabled = true,
+      speed = 2.5,
+      bezier = "easeOutQuint"
+    })
 
--- Moving, resizing and swapping windows
-hl.animation({
-    leaf = "windowsMove",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint"
-})
+    hl.animation({
+      leaf = "fadeOut",
+      enabled = true,
+      speed = 2.5,
+      bezier = "easeInQuint"
+    })
 
+    hl.animation({
+      leaf = "fadeSwitch",
+      enabled = true,
+      speed = 2,
+      bezier = "easeOutQuint"
+    })
 
--- ============================================
--- WINDOW OPACITY
--- ============================================
+    -- WORKSPACES
+    hl.animation({
+      leaf = "workspaces",
+      enabled = true,
+      speed = 4,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
-hl.animation({
-    leaf = "fade",
-    enabled = true,
-    speed = 2.5,
-    bezier = "easeOutQuint"
-})
+    hl.animation({
+      leaf = "workspacesIn",
+      enabled = true,
+      speed = 4,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
-hl.animation({
-    leaf = "fadeIn",
-    enabled = true,
-    speed = 2.5,
-    bezier = "easeOutQuint"
-})
+    hl.animation({
+      leaf = "workspacesOut",
+      enabled = true,
+      speed = 4,
+      bezier = "easeInOutCubic",
+      style = "slide"
+    })
 
-hl.animation({
-    leaf = "fadeOut",
-    enabled = true,
-    speed = 2.5,
-    bezier = "easeInQuint"
-})
+    -- SPECIAL WORKSPACES
+    hl.animation({
+      leaf = "specialWorkspace",
+      enabled = true,
+      speed = 3.5,
+      bezier = "easeOutQuint",
+      style = "slidefadevert"
+    })
 
-hl.animation({
-    leaf = "fadeSwitch",
-    enabled = true,
-    speed = 2,
-    bezier = "easeOutQuint"
-})
+    hl.animation({
+      leaf = "specialWorkspaceIn",
+      enabled = true,
+      speed = 3.5,
+      bezier = "easeOutQuint",
+      style = "slidefadevert"
+    })
 
+    hl.animation({
+      leaf = "specialWorkspaceOut",
+      enabled = true,
+      speed = 3.5,
+      bezier = "easeInQuint",
+      style = "slidefadevert"
+    })
 
--- ============================================
--- WORKSPACES
--- Horizontal sliding transitions
--- ============================================
+    -- LAYERS
+    hl.animation({
+      leaf = "layers",
+      enabled = true,
+      speed = 3,
+      bezier = "easeOutQuint"
+    })
 
-hl.animation({
-    leaf = "workspaces",
-    enabled = true,
-    speed = 4,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
+    hl.animation({
+      leaf = "layersIn",
+      enabled = true,
+      speed = 3,
+      bezier = "easeOutQuint",
+      style = "slide"
+    })
 
-hl.animation({
-    leaf = "workspacesIn",
-    enabled = true,
-    speed = 4,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
+    hl.animation({
+      leaf = "layersOut",
+      enabled = true,
+      speed = 2.5,
+      bezier = "easeInQuint",
+      style = "slide"
+    })
 
-hl.animation({
-    leaf = "workspacesOut",
-    enabled = true,
-    speed = 4,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
+    hl.animation({
+      leaf = "fadeLayersIn",
+      enabled = true,
+      speed = 2,
+      bezier = "easeOutQuint"
+    })
 
+    hl.animation({
+      leaf = "fadeLayersOut",
+      enabled = true,
+      speed = 2,
+      bezier = "easeInQuint"
+    })
 
--- ============================================
--- SPECIAL WORKSPACES
--- SCRATCHPAD
--- ============================================
+    -- DECORATIONS
+    hl.animation({
+      leaf = "border",
+      enabled = true,
+      speed = 3,
+      bezier = "easeOutQuint"
+    })
 
-hl.animation({
-    leaf = "specialWorkspace",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint",
-    style = "slidefadevert"
-})
-
-hl.animation({
-    leaf = "specialWorkspaceIn",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeOutQuint",
-    style = "slidefadevert"
-})
-
-hl.animation({
-    leaf = "specialWorkspaceOut",
-    enabled = true,
-    speed = 3.5,
-    bezier = "easeInQuint",
-    style = "slidefadevert"
-})
-
-
--- ============================================
--- LAYERS
--- WAYBAR / NOTIFICATIONS / LAUNCHERS
--- ============================================
-
-hl.animation({
-    leaf = "layers",
-    enabled = true,
-    speed = 3,
-    bezier = "easeOutQuint"
-})
-
-hl.animation({
-    leaf = "layersIn",
-    enabled = true,
-    speed = 3,
-    bezier = "easeOutQuint",
-    style = "slide"
-})
-
-hl.animation({
-    leaf = "layersOut",
-    enabled = true,
-    speed = 2.5,
-    bezier = "easeInQuint",
-    style = "slide"
-})
-
-hl.animation({
-    leaf = "fadeLayersIn",
-    enabled = true,
-    speed = 2,
-    bezier = "easeOutQuint"
-})
-
-hl.animation({
-    leaf = "fadeLayersOut",
-    enabled = true,
-    speed = 2,
-    bezier = "easeInQuint"
-})
-
-
--- ============================================
--- DECORATIONS
--- ============================================
-
-hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 3,
-    bezier = "easeOutQuint"
-})
-
-
--- ============================================
--- SCREEN ZOOM
--- ============================================
-
-hl.animation({
-    leaf = "zoomFactor",
-    enabled = true,
-    speed = 7,
-    bezier = "easeOutQuint"
-})
+    -- SCREEN ZOOM
+    hl.animation({
+      leaf = "zoomFactor",
+      enabled = true,
+      speed = 7,
+      bezier = "easeOutQuint"
+    })
 
     -- KEYBINDS
     local mainMod = "SUPER"
