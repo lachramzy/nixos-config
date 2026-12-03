@@ -338,6 +338,7 @@
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
     hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("lunarclient"))
+    hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("steam"))
     hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ans 98 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
     hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
