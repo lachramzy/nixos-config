@@ -95,4 +95,18 @@
   };
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
+
+  # EXODUS BUG
+  nixpkgs.overlays = [
+    (final: prev: {
+      exodus = prev.exodus.overrideAttrs (old: rec {
+        version = "26.12.2";
+        src = final.requireFile {
+          name = "exodus-linux-x64-${version}.zip";
+          url = "https://downloads.exodus.com/releases/exodus-linux-x64-${version}.zip";
+          hash = "sha256-OouzXIYMTi3jj9jfwVYtAGP/leSsBSidDD99APyINhs=";
+        };
+      });
+    })
+  ];
 }

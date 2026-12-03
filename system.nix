@@ -318,7 +318,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     extraConfig = {
       pipewire = {
         "context.properties" = {
@@ -333,5 +332,5 @@
   };
 
   # NIX VERSION
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

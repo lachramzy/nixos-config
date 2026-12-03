@@ -17,7 +17,7 @@
     -- MONITOR
     hl.monitor({
       output = "DP-1",
-      mode = "3840x2160@165",
+      mode = "preferred",
       position = "0x0",
       scale = 2,
       bitdepth = 10,
@@ -34,6 +34,30 @@
       max_luminance = 595,
       max_avg_luminance = 595,
     })
+    local function configure_monitor_scale()
+    local monitor = hl.get_monitor("DP-1")
+    if not monitor then
+      return
+    end
+    local width = monitor.width
+    local height = monitor.height
+    local scale = monitor.scale
+    local target_scale = nil
+    if width == 3840 and height == 2160 then
+      target_scale = 2
+    elseif width == 1920 and height == 1080 then
+      target_scale = 1
+    end
+    if target_scale and scale ~= target_scale then
+      hl.monitor({
+        output = "DP-1",
+        scale = target_scale,
+      })
+    end
+    end
+    hl.on("hyprland.start", configure_monitor_scale)
+    hl.on("monitor.layout_changed", configure_monitor_scale)
+    hl.on("monitor.added", configure_monitor_scale)
 
     -- ENVIRONMENT VARIABLES
     hl.env("XCURSOR_SIZE", "32")
@@ -103,7 +127,7 @@
         repeat_delay = 150,
         repeat_rate = 100,
         follow_mouse = 1,
-        sensitivity = -0.85643,
+        sensitivity = 0,
         accel_profile = "flat",
         emulate_discrete_scroll = 0,
         scroll_factor = 1.0,
@@ -313,7 +337,7 @@
     hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e tty-clock"))
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
-    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ns 96 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
+    hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ans 98 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
     hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
     hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("lutris"))
@@ -688,6 +712,7 @@
 
   # CURSOR
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     name = "Adwaita";
@@ -847,5 +872,5 @@
   };
 
   # HOME VERSION
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }
