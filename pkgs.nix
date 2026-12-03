@@ -60,6 +60,7 @@
     protontricks
     proton-vpn-cli
     psmisc
+    python3
     p7zip
     ripgrep
     stress-ng
