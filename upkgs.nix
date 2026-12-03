@@ -15,6 +15,7 @@
     libreoffice
     librewolf
     llama-cpp-rocm
+    lunar-client
     lutris
     obsidian
     obs-studio
