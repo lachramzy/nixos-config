@@ -816,12 +816,12 @@
         format = "{name} {version}";
       }
         "kernel"
-        "packages"
-        "shell"
-        "wm"
-        "terminal"
+        "display"
         "cpu"
         "gpu"
+        "codec"
+        "opencl"
+        "opengl"
         "memory"
         "disk"
         "break"
