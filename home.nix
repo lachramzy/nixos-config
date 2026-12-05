@@ -819,7 +819,7 @@
         {
           type = "display";
           key = "Monitor";
-          format = "{name} OLED";
+          format = "{width}x{height} {refresh-rate}Hz OLED";
         }
         "cpu"
         "gpu"
