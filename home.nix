@@ -825,7 +825,7 @@
           key = "ROCm";
           format = "ROCm ${pkgs.rocmPackages.clr.version}";
         }
-        "physicalmemory"
+        "memory"
         "disk"
         "break"
         "colors"
