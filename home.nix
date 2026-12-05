@@ -894,6 +894,7 @@
     settings = {
       color_theme = "TTY";
       update_ms = 150;
+      rounded_corners = false;
     };
   };
   xdg.configFile."btop/btop.conf".force = true;
