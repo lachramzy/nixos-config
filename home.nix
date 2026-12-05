@@ -807,22 +807,25 @@
         title = "blue";
       };
     };
-    modules = [
-      "title"
-      "separator"
-      {
-        type = "os";
-        key = "Distro";
-        format = "{name} {version}";
-      }
+      modules = [
+        "title"
+        "separator"
+        {
+          type = "os";
+          key = "Distro";
+          format = "{name} {version}";
+        }
         "kernel"
         "display"
         "cpu"
         "gpu"
         "codec"
-        "opencl"
-        "opengl"
-        "memory"
+        {
+          type = "custom";
+          key = "ROCm";
+          format = "ROCm ${pkgs.rocmPackages.clr.version}";
+        }
+        "physicalmemory"
         "disk"
         "break"
         "colors"
