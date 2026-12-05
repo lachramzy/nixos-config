@@ -822,8 +822,16 @@
           format = "{width}x{height} {refresh-rate}Hz OLED";
         }
         "board"
-        "cpu"
-        "gpu"
+        {
+          type = "cpu";
+          key = "CPU";
+          format = "{cpu} OC";
+        }
+        {
+          type = "custom";
+          key = "GPU";
+          format = "Sapphire Nitro+ RX 9070 XT OC";
+        }
         {
           type = "custom";
           key = "Codecs";
