@@ -822,11 +822,7 @@
           format = "{width}x{height} {refresh-rate}Hz OLED";
         }
         "board"
-        {
-          type = "cpu";
-          key = "CPU";
-          format = "{cpu} OC";
-        }
+        "cpu"
         {
           type = "custom";
           key = "GPU";
