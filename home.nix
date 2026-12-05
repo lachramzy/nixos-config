@@ -893,6 +893,7 @@
     enable = true;
     settings = {
       color_theme = "TTY";
+      update_ms = 150;
     };
   };
   xdg.configFile."btop/btop.conf".force = true;
