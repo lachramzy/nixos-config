@@ -821,13 +821,18 @@
           key = "Monitor";
           format = "{width}x{height} {refresh-rate}Hz OLED";
         }
+        "board"
         "cpu"
         "gpu"
-        "codec"
         {
           type = "custom";
-          key = "ROCm";
-          format = "ROCm ${pkgs.rocmPackages.clr.version}";
+          key = "Codecs";
+          format = "MJPEG, H.264, H.265, VP9, AV1";
+        }
+        {
+          type = "custom";
+          key = "Drivers";
+          format = "ROCm ${pkgs.rocmPackages.clr.version} | Mesa ${pkgs.mesa.version}";
         }
         "memory"
         "disk"
