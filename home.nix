@@ -816,7 +816,11 @@
           format = "{name} {version}";
         }
         "kernel"
-        "display"
+        {
+          type = "display";
+          key = "Monitor";
+          format = "{name} OLED";
+        }
         "cpu"
         "gpu"
         "codec"
