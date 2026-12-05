@@ -889,6 +889,14 @@
     };
   };
 
+  programs.btop = {
+    enable = true;
+    settings = {
+      color_theme = "TTY";
+    };
+  };
+  xdg.configFile."btop/btop.conf".force = true;
+
   # HOME VERSION
   home.stateVersion = "26.11";
 }
