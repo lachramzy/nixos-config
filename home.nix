@@ -124,7 +124,7 @@
       -- INPUTS
       input = {
         kb_layout = "us",
-        repeat_delay = 150,
+        repeat_delay = 130,
         repeat_rate = 100,
         follow_mouse = 1,
         sensitivity = 0,
