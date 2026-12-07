@@ -99,34 +99,92 @@
       echo
 
   # NRS
-      function nrs
-        set -l old_pwd $PWD
-          cd /etc/nixos
-          echo "=== Rebuilding system ==="
-          read --prompt-str "Update flake inputs? (y/N) " confirm
-          if test "$confirm" = y; or test "$confirm" = Y
-            echo "=== Updating flake inputs ==="
-            sudo nix flake update
-          end
-          echo "=== Running nixos-rebuild ==="
-          if sudo nixos-rebuild switch --flake .#nixos-btw --cores 16 --max-jobs 2 $argv
-            echo "=== Build successful, committing changes ==="
-            git add .
-            if not git diff --cached --quiet
-              git commit -m "auto: post-rebuild "(date '+%Y-%m-%d %H:%M:%S')
-              git push
-              echo "✅ Pushed to GitHub"
-            else
-              echo "No changes to commit"
-            end
-            cd $old_pwd
-            return 0
-          else
-            echo "❌ Rebuild failed, not committing"
-            cd $old_pwd
-            return 1
-          end
+    function nrs
+      set -l old_pwd $PWD
+      if not cd /etc/nixos
+        echo "❌ Could not access /etc/nixos."
+        return 1
+      end
+      set -l current_system (readlink -f /run/current-system)
+      if test -z "$current_system"
+        echo "❌ Could not identify the currently running system."
+        cd "$old_pwd"
+        return 1
+      end
+      set -l preview_dir (mktemp -d)
+      if not test -d "$preview_dir"
+        echo "❌ Could not create a temporary directory."
+        cd "$old_pwd"
+        return 1
+      end
+      set -l preview_lock "$preview_dir/flake.lock"
+      set -l preview_ready 1
+      echo "=== Preparing flake update preview ==="
+      if not nix flake update --output-lock-file "$preview_lock"
+        echo "⚠️ Could not prepare updated flake inputs."
+        set preview_ready 0
+      else
+        echo "=== Building updated system for package comparison ==="
+        if not nix build \
+          --out-link "$preview_dir/system" \
+          --no-write-lock-file \
+          --reference-lock-file "$preview_lock" \
+          .#nixosConfigurations.nixos-btw.config.system.build.toplevel
+          echo "⚠️ Could not build the preview system."
+          set preview_ready 0
+        else
+          set -l preview_system (readlink -f "$preview_dir/system")
+          echo ""
+          echo "========== PACKAGE UPDATE PREVIEW =========="
+          echo "Comparing current system against updated flake inputs..."
+          echo ""
+        if not nix store diff-closures "$current_system" "$preview_system"
+          echo "❌ Could not compare system closures."
+          set preview_ready 0
+        else
+          echo ""
+          echo "No output above means no package changes were detected."
         end
+        echo "============================================="
+        echo ""
+      end
+    end
+    if test "$preview_ready" -eq 1
+      read --prompt-str "Update flake inputs? (y/N) " confirm
+      if test "$confirm" = y; or test "$confirm" = Y
+        echo "=== Applying updated flake inputs ==="
+        if not sudo cp "$preview_lock" ./flake.lock
+          echo "❌ Failed to update flake.lock."
+          rm -rf "$preview_dir"
+          cd "$old_pwd"
+          return 1
+        end
+      else
+        echo "=== Keeping existing flake inputs ==="
+      end
+    else
+      echo "⚠️ Skipping flake input updates because the preview failed."
+    end
+    rm -rf "$preview_dir"
+    echo "=== Running nixos-rebuild ==="
+    if sudo nixos-rebuild switch --flake .#nixos-btw --cores 16 --max-jobs 2 $argv
+      echo "=== Build successful, committing changes ==="
+      git add .
+      if not git diff --cached --quiet
+        git commit -m "auto: post-rebuild "(date '+%Y-%m-%d %H:%M:%S')
+          git push
+          echo "✅ Pushed to GitHub"
+      else
+        echo "No changes to commit"
+      end
+      cd "$old_pwd"
+      return 0
+    else
+      echo "❌ Rebuild failed, not committing"
+      cd "$old_pwd"
+      return 1
+    end
+  end
       
   # NGC    
     function ngc
