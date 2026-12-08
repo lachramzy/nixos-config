@@ -126,6 +126,7 @@
       cd $old_pwd
       return 1
     end
+  end
       
   # NGC    
   function ngc
