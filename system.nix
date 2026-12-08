@@ -100,69 +100,14 @@
 
   # NRS
   function nrs
-    set -l old_pwd $PWD
-    cd /etc/nixos; or return 1
-    set -l current_system (readlink -f /run/current-system)
-    set -l preview_dir (mktemp -d)
-    if test -z "$current_system"; or not test -d "$preview_dir"
-      echo "❌ Could not prepare update preview."
-      cd "$old_pwd"
-      return 1
-    end
-    set -l preview_lock "$preview_dir/flake.lock"
-    echo "=== Checking for package upgrades ==="
-    if not nix flake update --output-lock-file "$preview_lock"
-      echo "❌ Failed to update flake preview."
-      rm -rf "$preview_dir"
-      cd "$old_pwd"
-      return 1
-    end
-    if not nix build \
-      --out-link "$preview_dir/system" \
-      --no-write-lock-file \
-      --reference-lock-file "$preview_lock" \
-      .#nixosConfigurations.nixos-btw.config.system.build.toplevel
-      echo "❌ Failed to build update preview."
-      rm -rf "$preview_dir"
-      cd "$old_pwd"
-      return 1
-    end
-    set -l preview_system (readlink -f "$preview_dir/system")
-    set -l diff_output (nix store diff-closures "$current_system" "$preview_system")
-    if test $status -ne 0
-      echo "❌ Failed to compare package versions."
-      rm -rf "$preview_dir"
-      cd "$old_pwd"
-      return 1
-    end
-    set -l upgrades
-    for line in $diff_output
-      if string match --quiet --regex '^[^:]+: .+ → .+' -- "$line"; and not string match --quiet --regex '∅' -- "$line"
-        set -a upgrades "$line"
-      end
-    end
-    echo ""
-    echo "========== PACKAGE UPGRADES =========="
-    if test (count $upgrades) -gt 0
-      printf '%s\n' $upgrades
-    else
-      echo "No package upgrades found."
-    end
-    echo "======================================="
-    echo ""
+  set -l old_pwd $PWD
+    cd /etc/nixos
+    echo "=== Rebuilding system ==="
     read --prompt-str "Update flake inputs? (y/N) " confirm
     if test "$confirm" = y; or test "$confirm" = Y
       echo "=== Updating flake inputs ==="
-      if not cp "$preview_lock" ./flake.lock
-        echo "❌ Failed to update flake.lock."
-        rm -rf "$preview_dir"
-        cd "$old_pwd"
-        return 1
-      end
-    else
-      echo "=== Keeping existing flake inputs ==="
+      sudo nix flake update
     end
-    rm -rf "$preview_dir"
     echo "=== Running nixos-rebuild ==="
     if sudo nixos-rebuild switch --flake .#nixos-btw --cores 16 --max-jobs 2 $argv
       echo "=== Build successful, committing changes ==="
@@ -174,14 +119,13 @@
       else
         echo "No changes to commit"
       end
-      cd "$old_pwd"
+      cd $old_pwd
       return 0
     else
       echo "❌ Rebuild failed, not committing"
-      cd "$old_pwd"
+      cd $old_pwd
       return 1
     end
-  end
       
   # NGC    
   function ngc
