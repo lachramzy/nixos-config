@@ -5,7 +5,6 @@
     cava
     easyeffects
     fastfetch
-    gamescope
     ghostty
     gimp
     hyprlock

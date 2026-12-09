@@ -41,6 +41,7 @@
     exodus
     ffmpeg-full
     furmark
+    gamescope
     gammastep
     geekbench
     git
