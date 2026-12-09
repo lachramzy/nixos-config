@@ -3,7 +3,6 @@
 {
   environment.systemPackages = with pkgsUnstable; [
     cava
-    discord
     easyeffects
     fastfetch
     gamescope
@@ -16,7 +15,6 @@
     librewolf
     llama-cpp-rocm
     lunar-client
-    lutris
     obsidian
     obs-studio
     osu-lazer-bin
@@ -26,7 +24,6 @@
     qbittorrent
     spotify
     swayimg
-    umu-launcher
   ];
 
   programs.firefox = {
