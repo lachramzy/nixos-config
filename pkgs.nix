@@ -52,7 +52,6 @@
     kdePackages.qtwayland
     lact
     libsecret
-    lutris
     memtest_vulkan
     mpv
     nixpkgs-fmt
@@ -70,7 +69,6 @@
     s-tui
     termdown
     tty-clock
-    umu-launcher
     unrar
     unzip
     vim

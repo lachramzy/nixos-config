@@ -13,6 +13,7 @@
     libreoffice
     librewolf
     llama-cpp-rocm
+    lutris
     lunar-client
     obsidian
     obs-studio
@@ -23,6 +24,7 @@
     qbittorrent
     spotify
     swayimg
+    umu-launcher
   ];
 
   programs.firefox = {
