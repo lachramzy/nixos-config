@@ -25,12 +25,12 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-#    package = pkgs.mesa.override {
-#      stdenv = pkgs.stdenvAdapters.impureUseNativeOptimizations pkgs.stdenv;
-#    };
-#    package32 = pkgs.pkgsi686Linux.mesa.override {
-#      stdenv = pkgs.pkgsi686Linux.stdenvAdapters.impureUseNativeOptimizations pkgs.pkgsi686Linux.stdenv;
-#    };
+    package = pkgs.mesa.override {
+      stdenv = pkgs.stdenvAdapters.impureUseNativeOptimizations pkgs.stdenv;
+    };
+    package32 = pkgs.pkgsi686Linux.mesa.override {
+      stdenv = pkgs.pkgsi686Linux.stdenvAdapters.impureUseNativeOptimizations pkgs.pkgsi686Linux.stdenv;
+    };
     extraPackages = [
       pkgs.rocmPackages.clr.icd
     ];
@@ -39,7 +39,6 @@
     OCL_ICD_VENDORS = "${pkgs.rocmPackages.clr.icd}/etc/OpenCL/vendors";
   };
   environment.sessionVariables = {
-#    AMD_VULKAN_ICD = "RADV";
     RADV_PERFTEST = "rtcps";
     MESA_DISK_CACHE_DIR = "/scratch/cache/lachlan/mesa";
     AMD_SHADER_DISK_CACHE_PATH = "/scratch/cache/lachlan/amd";
