@@ -332,6 +332,7 @@
     hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("easyeffects"))
     hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("obsidian --enable-smooth-scrolling"))
     hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("keepassxc"))
+    hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
     hl.bind(mainMod .. " + INSERT", hl.dsp.exec_cmd("hyprshot -m window"))
     hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd("hyprctl kill"))
     hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e tty-clock"))

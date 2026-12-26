@@ -64,6 +64,7 @@
     python3
     p7zip
     ripgrep
+    signal-desktop
     stress-ng
     s-tui
     termdown
