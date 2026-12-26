@@ -41,7 +41,6 @@
     exodus
     ffmpeg-full
     furmark
-    gamescope
     gammastep
     geekbench
     git
@@ -87,28 +86,24 @@
     tree
   ];
 
-  # STEAM
-  programs.steam = {
-    enable = true;
-    extraCompatPackages = with pkgs; [
-      proton-ge-bin
-    ];
-    remotePlay.openFirewall = false;
-    localNetworkGameTransfers.openFirewall = false;
-  };
-  programs.gamemode.enable = true;
-  programs.gamescope.enable = true;
-
   # EXODUS BUG
-  nixpkgs.overlays = [
+   nixpkgs.overlays = [
     (final: prev: {
       exodus = prev.exodus.overrideAttrs (old: rec {
-        version = "26.12.2";
+        version = "26.12.14";
         src = final.requireFile {
           name = "exodus-linux-x64-${version}.zip";
           url = "https://downloads.exodus.com/releases/exodus-linux-x64-${version}.zip";
-          hash = "sha256-OouzXIYMTi3jj9jfwVYtAGP/leSsBSidDD99APyINhs=";
+          hash = "sha256-LXKcfc8PXoCzCciQnD+53FCCL3tV7HG2MQgbJOWzKDo=";
         };
+        installPhase = ''
+          mkdir -p $out/bin $out/share/applications
+          cp -r . $out
+          ln -s $out/Exodus $out/bin/Exodus
+          ln -s $out/bin/Exodus $out/bin/exodus
+          ln -s $out/exodus.desktop $out/share/applications
+          sed -i 's|^Exec=.*|Exec=Exodus %u|' $out/share/applications/exodus.desktop
+        '';
       });
     })
   ];

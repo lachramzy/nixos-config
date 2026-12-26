@@ -29,10 +29,10 @@
       sdrbrightness = 1.0,
       sdrsaturation = 1.0,
       sdr_min_luminance = 0.0,
-      sdr_max_luminance = 595,
+      sdr_max_luminance = 590,
       min_luminance = 0.0,
-      max_luminance = 595,
-      max_avg_luminance = 595,
+      max_luminance = 590,
+      max_avg_luminance = 590,
     })
     local function configure_monitor_scale()
     local monitor = hl.get_monitor("DP-1")
@@ -337,12 +337,8 @@
     hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty --class=com.lachlan.floating_mixer -e tty-clock"))
     hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("filelight"))
     hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("exodus"))
-    hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("lunarclient"))
-    hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("steam"))
     hl.bind(mainMod .. " + CONTROL + ALT + SHIFT + L", hl.dsp.exec_cmd([[bash -c 'ghostty --fullscreen=true -e unimatrix -ans 98 -c red & pid=$!; cleanup(){ kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; }; trap cleanup EXIT; sleep 0.1; hyprlock --no-fade-in']]))
     hl.bind(mainMod .. " + CONTROL + O", hl.dsp.exec_cmd("osu!"))
-    hl.bind(mainMod .. " + CONTROL + P", hl.dsp.exec_cmd("prismlauncher"))
-    hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd("lutris"))
     hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
     hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
     hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))

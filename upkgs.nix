@@ -13,18 +13,14 @@
     libreoffice
     librewolf
     llama-cpp-rocm
-    lutris
-    lunar-client
     obsidian
     obs-studio
     osu-lazer-bin
-    prismlauncher
     protonup-qt
     pulsemixer
     qbittorrent
     spotify
     swayimg
-    umu-launcher
   ];
 
   programs.firefox = {
